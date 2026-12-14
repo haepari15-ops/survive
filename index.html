@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07100e" />
+  <meta name="description" content="달빛 아래 거대한 숲. 발전기를 켜고, 살아남아 탈출하세요." />
+  <title>MOONFALL — 끝없는 숲에서 탈출하라</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <canvas id="world" aria-label="3D 달빛 숲 게임 화면"></canvas>
+  <div class="film-grain"></div><div class="vignette"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">M<span>·</span></span><span class="brand-name">MOONFALL</span></a>
+    <div class="top-center"><span class="live-dot"></span><span id="connection-label">숲의 소리에 귀 기울이세요</span></div>
+    <button id="sound-toggle" class="icon-button" aria-label="사운드 토글" title="사운드 켜기 / 끄기">♫</button>
+  </header>
+
+  <aside class="map-panel"><div class="panel-title"><span>숲 지형도</span><span class="map-coords">N&nbsp; 43°08′</span></div><canvas id="minimap" width="184" height="184"></canvas><div class="map-legend"><span><i class="legend-player"></i>생존자</span><span><i class="legend-gen"></i>발전기</span><span><i class="legend-exit"></i>출구</span></div></aside>
+
+  <aside class="objective-panel"><div class="objective-title">탈출 진행 상황 <span id="player-count" class="player-pill">0 / 4</span></div><div class="objective-sub">전력 복구 후 탈출구로 이동하세요</div><div class="generator-track" id="generator-track"></div><div class="objective-divider"></div><div class="exit-status"><span class="exit-icon">↗</span><span id="exit-label">출구 2곳 · 전력 필요</span><span id="exit-indicator" class="exit-locked">잠김</span></div></aside>
+
+  <div class="bottom-left"><div class="objective-chip"><span class="chip-glyph">✳</span><span id="objective-hint">다섯 발전기를 모두 가동하세요</span><span class="chip-arrow">↗</span></div><div class="controls-hint"><span><kbd>WASD</kbd> 이동</span><span><kbd>SHIFT</kbd> 달리기</span><span><kbd>SPACE</kbd> 점프</span><span><kbd>E</kbd> 상호작용</span></div></div>
+
+  <section id="start-screen" class="overlay-screen">
+    <div class="start-card"><div class="eyebrow"><span class="live-dot"></span> MULTIPLAYER SURVIVAL · 01—04 PLAYERS</div><h1>길을 잃은<br/><span>숲이 깨어난다.</span></h1><p class="start-copy">보름달 아래, 나무들은 너무 가까이 서 있고<br/>당신의 뒤에서는 무언가 숨을 쉽니다.</p><div class="features"><div><span>01</span>다섯 발전기 점화</div><div><span>02</span>숲에 숨은 탈출구</div><div><span>03</span>누군가는 술래</div></div><button id="play-button" class="play-button"><span>숲으로 입장</span><span class="play-arrow">→</span></button><div class="waiting-indicator"><span class="pulse-ring"></span><span id="queue-label">새벽 2시 · 안개 짙음 · 혼자 입장</span></div><div class="credits">연결 대기 중</div></div>
+    <div class="start-side"><div class="moon-phase"><span class="moon-dot"></span>FULL MOON <i>— 02:17 AM</i></div><div class="warning">그림자 속에 숨으세요. 숨소리까지<br/>들키면, 두 번 다시 해가 뜨지 않습니다.</div><div class="side-coordinate">FOREST SECTOR 09<br/>37° 32′ 16″ N · 127° 01′ 12″ E</div></div>
+  </section>
+
+  <div id="role-banner" class="role-banner hidden"></div>
+  <div id="interact-prompt" class="interact-prompt hidden"><kbd>E</kbd><span></span></div>
+  <div id="rescue-overlay" class="rescue-overlay hidden"><div class="rescue-card"><span class="rescue-kicker">TEAMMATE IN DANGER</span><h2>살려주세요.</h2><p>움직이는 표식이 중앙에 올 때 스페이스를 누르세요</p><div class="timing-rail"><i class="timing-target"></i><i id="timing-marker"></i></div><div class="rescue-count">SPACE&nbsp; · &nbsp; 타이밍에 맞춰 누르기</div><div id="hook-timer" class="hook-timer"></div></div></div>
+  <div id="toast" class="toast hidden"></div>
+  <div id="dead-overlay" class="overlay-screen hidden"><div class="death-card"><div class="eyebrow">SIGNAL LOST · 02:17 AM</div><h2 id="end-title">숲이 당신을 삼켰습니다.</h2><p id="end-copy">아직 다른 사람들이 숲속에 남아 있어요.</p><button id="retry-button" class="play-button"><span>다시 숲으로</span><span class="play-arrow">→</span></button></div></div>
+  <script src="/game.js" defer></script>
+</body>
+</html>
